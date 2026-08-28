@@ -15,7 +15,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDownload }) => {
         <div className="flex justify-center mb-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-medium text-slate-700">
             <span className="w-2 h-2 rounded-full bg-purple-600" />
-            <span>Multimodal Dataset • 18,536 Curated Tracks</span>
+            <span>Multimodal Dataset • 18,446 Curated Tracks</span>
           </div>
         </div>
 
@@ -33,7 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDownload }) => {
           </p>
 
           <p className="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">
-            Combining Librosa acoustic features, Spotify API psychacoustic metrics, preprocessed NLP lyrics, and 2D audio spectrograms mapped to categorical emotions across 18,536 curated music entries.
+            Combining Librosa acoustic features, Spotify API psychacoustic metrics, preprocessed NLP lyrics, and 2D audio spectrograms mapped to categorical emotions across 18,446 curated music entries.
           </p>
         </div>
 
@@ -42,7 +42,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDownload }) => {
           
           <div className="aesthetic-card p-4 text-center">
             <span className="block text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono">
-              18,536
+              18,446
             </span>
             <span className="text-xs font-semibold text-slate-600 mt-1 block">
               Curated Tracks
