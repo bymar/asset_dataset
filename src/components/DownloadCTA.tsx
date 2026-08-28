@@ -20,7 +20,7 @@ export const DownloadCTA: React.FC<DownloadCTAProps> = ({ onOpenDownload }) => {
           </h2>
 
           <p className="text-sm text-slate-300 max-w-md">
-            Complete dataset archive containing all 18,536 curated tracks across acoustic features, Spotify API descriptors, NLP lyrics, and audio spectrograms.
+            Complete dataset archive containing all 18,446 curated tracks across acoustic features, Spotify API descriptors, NLP lyrics, and audio spectrograms.
           </p>
 
           <button
