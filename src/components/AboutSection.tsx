@@ -30,10 +30,10 @@ export const AboutSection: React.FC = () => {
               <strong>A Song for Your Thoughts (ASFYT)</strong> is a multimodal music emotion dataset designed to provide researchers with synchronized representations across audio acoustics, perceptual dimensions, lyrical semantics, and visual frequency patterns.
             </p>
             <p>
-              The dataset comprises <strong>18,536 curated music entries</strong> mapped to three categorical emotion labels: 
-              <span className="text-emerald-700 font-semibold"> Happy (7,515)</span>, 
-              <span className="text-indigo-700 font-semibold"> Sad (6,090)</span>, and 
-              <span className="text-amber-700 font-semibold"> Energetic (4,931)</span>.
+              The dataset comprises <strong>18,446 curated music entries</strong> mapped to three categorical emotion labels: 
+              <span className="text-emerald-700 font-semibold"> Happy </span>, 
+              <span className="text-indigo-700 font-semibold"> Sad </span>, and 
+              <span className="text-amber-700 font-semibold"> Energetic </span>.
             </p>
             
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 pt-2 font-mono">
@@ -69,7 +69,7 @@ export const AboutSection: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <PieChart className="w-4 h-4 text-purple-600" />
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-900 font-mono">
-                    Class Distribution (18,536 Tracks)
+                    Class Distribution (18,446 Tracks)
                   </span>
                 </div>
               </div>
@@ -80,7 +80,7 @@ export const AboutSection: React.FC = () => {
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                     <span className="font-semibold text-emerald-950">Label 1: Happy</span>
                   </div>
-                  <span className="font-mono font-bold text-emerald-700">7,515 tracks (40.5%)</span>
+                  <span className="font-mono font-bold text-emerald-700">40.5%</span>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 flex items-center justify-between text-xs">
@@ -88,7 +88,7 @@ export const AboutSection: React.FC = () => {
                     <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />
                     <span className="font-semibold text-indigo-950">Label 0: Sad</span>
                   </div>
-                  <span className="font-mono font-bold text-indigo-700">6,090 tracks (32.9%)</span>
+                  <span className="font-mono font-bold text-indigo-700">32.9%</span>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between text-xs">
@@ -96,7 +96,7 @@ export const AboutSection: React.FC = () => {
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                     <span className="font-semibold text-amber-950">Label 2: Energetic</span>
                   </div>
-                  <span className="font-mono font-bold text-amber-700">4,931 tracks (26.6%)</span>
+                  <span className="font-mono font-bold text-amber-700">26.6%</span>
                 </div>
               </div>
             </div>
