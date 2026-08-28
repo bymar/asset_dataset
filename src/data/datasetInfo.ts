@@ -2,7 +2,7 @@ export const DATASET_METADATA = {
   name: "A Song for Your Thoughts (ASFYT)",
   shortName: "ASFYT",
   tagline: "A Multimodal Music Emotion Recognition Dataset",
-  totalTracks: "18,536",
+  totalTracks: "18,446",
   emotionsCount: 3,
   emotions: [
     { id: 1, name: "Happy", count: 7515, percentage: "40.5%", color: "emerald" },
