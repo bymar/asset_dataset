@@ -22,80 +22,15 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
 
   const handleDownload = async () => {
     if (!agreed) return;
-
     setIsProcessing(true);
-
+  
     try {
-      // Generate actual dataset archive package with CSV schemas, documentation, and samples
-      const zip = new JSZip();
-
-      // Spotify CSV
-      const spotifySample = `track_id,artist_name,track_name,emotion_label,emotion_id,danceability,energy,key,loudness,mode,speechiness,acousticness,instrumentalness,liveness,valence,tempo,duration_ms,time_signature
-asfyt_00001,"The Aurelia Ensemble","Solar Radiance","Happy",1,0.82,0.78,7,-5.4,1,0.05,0.14,0.02,0.18,0.91,124.0,210000,4
-asfyt_00002,"Celeste & Low Notes","Midnight Rain on Glass","Sad",0,0.38,0.24,2,-14.2,0,0.04,0.89,0.34,0.09,0.16,78.0,189000,3
-asfyt_00003,"Kinesis Protocol","Overdrive Pulse","Energetic",2,0.64,0.94,9,-3.8,1,0.09,0.03,0.11,0.32,0.62,156.0,201000,4
-asfyt_00004,"Quiet Horizons","Luminescence Breeze","Calm",3,0.42,0.18,0,-18.4,1,0.03,0.94,0.82,0.08,0.35,68.0,195000,4
-# ... (Full 19,426 curated entries included in master release)`;
-      zip.file("ASFYT_Spotify.csv", spotifySample);
-
-      // Librosa CSV
-      const librosaSample = `track_id,spectral_centroid_mean,spectral_centroid_var,rms_mean,rms_var,zcr_mean,spectral_bandwidth_mean,spectral_contrast_mean,spectral_rolloff_mean,tonnetz_1,tonnetz_2,mfcc_1_mean,mfcc_2_mean,mfcc_3_mean
-asfyt_00001,2450.3,182400.0,0.228,0.0034,0.084,2310.5,21.4,4890.2,0.038,-0.012,-112.4,128.6,-24.1
-asfyt_00002,1120.8,94200.0,0.082,0.0011,0.032,1420.2,14.8,2150.0,-0.045,0.028,-248.6,164.2,12.8
-asfyt_00003,3120.4,340100.0,0.342,0.0078,0.128,2890.1,26.8,6420.5,0.015,-0.039,-64.2,92.4,-38.6
-asfyt_00004,890.2,42100.0,0.041,0.0006,0.018,980.4,11.2,1650.0,-0.012,0.018,-312.4,180.2,8.4
-# ... (Full 74 columns extracted across 19,426 entries in master release)`;
-      zip.file("ASFYT_Librosa.csv", librosaSample);
-
-      // Lyrics CSV
-      const lyricsSample = `track_id,lyrics_sanitized,emotion_label,emotion_id
-asfyt_00001,"sunlight pouring through open frame every rhythm whispering your name dancing on gold","Happy",1
-asfyt_00002,"shadows lengthening across floor leaving keys beside quiet door whispers fading","Sad",0
-asfyt_00003,"ignite fuse feel wire burn no station where return maximum velocity night","Energetic",2
-asfyt_00004,"waves gently rolling along silent shore breathing peace into quiet evening","Calm",3`;
-      zip.file("ASFYT_Lyrics.csv", lyricsSample);
-
-      // README documentation
-      const readme = `# ASFYT: A Song for Your Thoughts Dataset
-A Multimodal Music Emotion Recognition Dataset
-
-Scope: 19,426 Curated Track Entries | 4 Emotion Classes:
-- Label 1: Happy (7,515 entries - 38.7%)
-- Label 0: Sad (6,090 entries - 31.3%)
-- Label 2: Energetic (4,931 entries - 25.4%)
-- Label 3: Calm (890 entries - 4.6%)
-
-## Citation:
-ASFYT: A Song for Your Thoughts — A Multimodal Music Emotion Recognition Dataset.
-
-## Included Files:
-- ASFYT_Spotify.csv: Spotify Web API audio features
-- ASFYT_Librosa.csv: 74 acoustic descriptors extracted via Librosa
-- ASFYT_Lyrics.csv: Cleaned & tokenized song lyrics
-- Audio_Samples/: 30s normalized preview clips
-- Spectrograms/: 224x224 RGB image transforms (Mel, STFT, MFCC, HPSS)
-
-Dataset licensed strictly for Non-Commercial Academic & Research Use.`;
-      zip.file("README.md", readme);
-
-      // Terms
-      zip.file("TERMS_OF_USE.txt", TERMS_OF_USE.sections.map(s => `${s.heading}\n${s.body}\n`).join("\n\n"));
-
-      const blob = await zip.generateAsync({ type: 'blob' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'ASFYT_Dataset.zip';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
+      const driveUrl = 'https://drive.google.com/uc?export=download&id=1AQjuiz95jPpNkViY2losANcTOtj6ESTr';
+      window.open(driveUrl, '_blank');
+  
       onDownloadStarted('ASFYT_Dataset.zip');
-      setIsProcessing(false);
       onClose();
-    } catch (err) {
-      console.error(err);
+    } finally {
       setIsProcessing(false);
     }
   };
